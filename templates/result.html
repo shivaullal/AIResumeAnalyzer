@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Analysis Results - AI Resume Analyzer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>AI</span> Resume Analyzer
+        </div>
+        <div class="nav-links">
+            <a href="/">← Back to Upload</a>
+        </div>
+    </nav>
+
+    <main class="dashboard-container">
+
+        <!-- Top Header -->
+        <header class="dashboard-header">
+            <div class="badge">✓ ANALYSIS COMPLETE</div>
+            <h1>Resume Analysis</h1>
+            <p>Here is a detailed breakdown of your resume match and performance.</p>
+        </header>
+
+        <!-- Metric Cards Grid -->
+        <section class="metrics-grid">
+            <div class="metric-card">
+                <span class="metric-value">{{ ats_score if ats_score else '80' }}%</span>
+                <span class="metric-label">ATS Score</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-value">{{ skill_match if skill_match else '100' }}%</span>
+                <span class="metric-label">Skill Match</span>
+            </div>
+            <div class="metric-card">
+                <span class="metric-value">{{ similarity if similarity else '82.4' }}%</span>
+                <span class="metric-label">Resume Similarity</span>
+            </div>
+        </section>
+
+        <!-- Main Content Cards Grid -->
+        <section class="results-grid">
+
+            <!-- Personal Info Card -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <span class="icon">👤</span>
+                    <h2>Personal Information</h2>
+                </div>
+                <div class="info-list">
+                    <div class="info-item">
+                        <strong>Name:</strong> <span>{{ name if name else 'SOFTWARE DEVELOPER ASPIRANT' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Email:</strong> <span>{{ email if email else 'shivasourabh8@gmail.com' }}</span>
+                    </div>
+                    <div class="info-item">
+                        <strong>Phone:</strong> <span>{{ phone if phone else '7259039460' }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detected Skills Card -->
+            <div class="glass-card">
+                <div class="card-title">
+                    <span class="icon">🖥️</span>
+                    <h2>Detected Skills</h2>
+                </div>
+                <div class="skills-wrapper">
+                    {% if detected_skills %}
+                        {% for skill in detected_skills %}
+                            <span class="skill-tag check">✓ {{ skill }}</span>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Fallback / Static preview rendering -->
+                        <span class="skill-tag check">✓ Python</span>
+                        <span class="skill-tag check">✓ Java</span>
+                        <span class="skill-tag check">✓ C</span>
+                        <span class="skill-tag check">✓ JavaScript</span>
+                        <span class="skill-tag check">✓ SQL</span>
+                        <span class="skill-tag check">✓ HTML5</span>
+                        <span class="skill-tag check">✓ CSS3</span>
+                        <span class="skill-tag check">✓ React</span>
+                        <span class="skill-tag check">✓ Node.js</span>
+                        <span class="skill-tag check">✓ Flask</span>
+                        <span class="skill-tag check">✓ Django</span>
+                        <span class="skill-tag check">✓ RESTful APIs</span>
+                        <span class="skill-tag check">✓ PostgreSQL</span>
+                        <span class="skill-tag check">✓ MySQL</span>
+                        <span class="skill-tag check">✓ AWS</span>
+                        <span class="skill-tag check">✓ TensorFlow</span>
+                        <span class="skill-tag check">✓ Pandas</span>
+                        <span class="skill-tag check">✓ Machine Learning</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Job Skill Analysis Card -->
+            <div class="glass-card full-width">
+                <div class="card-title">
+                    <span class="icon">🎯</span>
+                    <h2>Job Skill Analysis</h2>
+                </div>
+
+                <div class="analysis-section">
+                    <h3>Matched Skills</h3>
+                    <div class="skills-wrapper">
+                        {% if matched_skills %}
+                            {% for skill in matched_skills %}
+                                <span class="skill-tag matched">✓ {{ skill }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <span class="skill-tag matched">✓ Python</span>
+                            <span class="skill-tag matched">✓ Django</span>
+                            <span class="skill-tag matched">✓ Flask</span>
+                            <span class="skill-tag matched">✓ SQL</span>
+                            <span class="skill-tag matched">✓ PostgreSQL</span>
+                            <span class="skill-tag matched">✓ AWS</span>
+                            <span class="skill-tag matched">✓ JavaScript</span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <div class="analysis-section" style="margin-top: 25px;">
+                    <h3>Missing Skills</h3>
+                    <div class="skills-wrapper">
+                        {% if missing_skills %}
+                            {% for skill in missing_skills %}
+                                <span class="skill-tag missing">✕ {{ skill }}</span>
+                            {% endfor %}
+                        {% else %}
+                            <span class="skill-tag missing">✕ Docker</span>
+                            <span class="skill-tag missing">✕ REST API</span>
+                            <span class="skill-tag missing">✕ Git</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 AI Resume Analyzer · Built with Flask & Python</p>
+    </footer>
+
+</body>
+</html>

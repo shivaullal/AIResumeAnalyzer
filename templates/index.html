@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Resume Analyzer</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="background-glow glow-one"></div>
+    <div class="background-glow glow-two"></div>
+
+    <nav class="navbar">
+        <div class="logo">
+            <span>AI</span> Resume Analyzer
+        </div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="#features">Features</a>
+        </div>
+    </nav>
+
+    <main>
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="badge">
+                    ✨ AI-Powered Resume Analysis
+                </div>
+
+                <h1>
+                    Make Your Resume
+                    <span>Job-Ready</span>
+                </h1>
+
+                <p>
+                    Analyze your resume, match it with job requirements,
+                    improve your ATS score, and get personalized recommendations.
+                </p>
+
+            </div>
+
+            <div class="upload-card">
+
+                <div class="upload-icon">
+                    📄
+                </div>
+
+                <h2>Analyze Your Resume</h2>
+
+                <p class="upload-description">
+                    Upload your resume in PDF format
+                </p>
+
+                <form action="/analyze"
+                      method="POST"
+                      enctype="multipart/form-data"
+                      id="resumeForm">
+
+                    <label for="resume" class="upload-area">
+
+                        <div class="upload-cloud">
+                            ☁️
+                        </div>
+
+                        <strong>
+                            Choose your resume
+                        </strong>
+
+                        <span>
+                            or drag and drop your PDF here
+                        </span>
+
+                        <small>
+                            PDF files only
+                        </small>
+
+                        <input
+                            type="file"
+                            id="resume"
+                            name="resume"
+                            accept=".pdf"
+                            required
+                        >
+
+                    </label>
+
+                    <div id="fileName" class="file-name">
+                        No file selected
+                    </div>
+
+                    <button type="submit" id="analyzeBtn">
+                        <span>Analyze Resume</span>
+                        <span class="arrow">→</span>
+                    </button>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <section class="features" id="features">
+
+            <div class="section-heading">
+
+                <span>POWERFUL FEATURES</span>
+
+                <h2>
+                    Everything you need to improve your resume
+                </h2>
+
+            </div>
+
+            <div class="feature-grid">
+
+                <div class="feature-card">
+                    <div class="feature-icon">📄</div>
+
+                    <h3>Resume Parsing</h3>
+
+                    <p>
+                        Extract important information from your resume
+                        automatically.
+                    </p>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+
+                    <h3>Skill Matching</h3>
+
+                    <p>
+                        Compare your skills with the requirements of
+                        your target job.
+                    </p>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+
+                    <h3>ATS Score</h3>
+
+                    <p>
+                        Check how well your resume performs against
+                        Applicant Tracking Systems.
+                    </p>
+                </div>
+
+
+                <div class="feature-card">
+                    <div class="feature-icon">💡</div>
+
+                    <h3>AI Recommendations</h3>
+
+                    <p>
+                        Get useful suggestions to improve your resume
+                        and increase your job match.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <footer>
+        <p>
+            © 2026 AI Resume Analyzer · Built with Flask & Python
+        </p>
+    </footer>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>
